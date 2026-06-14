@@ -1,0 +1,19 @@
+Luni,08:00-10:00,Popescu Ion,Analiza datelor,curs,Toate
+Luni,10:00-12:00,Ionescu Maria,Cibernetică economică,curs,Toate
+Luni,12:00-14:00,Vasilescu Dan,Analiza datelor,seminar,1
+Luni,12:00-14:00,Dumitrescu Ana,Analiza datelor,seminar,2
+Luni,16:00-18:00,Stoica Mihai,Analiza datelor,seminar,3
+Marti,08:00-10:00,Radulescu Alina,Management general,curs,Toate
+Marti,10:00-12:00,Ionescu Maria,Cibernetică economică,seminar,1
+Marti,12:00-14:00,Ionescu Maria,Cibernetică economică,seminar,2
+Marti,14:00-16:00,Ionescu Maria,Cibernetică economică,seminar,3
+Miercuri,08:00-10:00,Georgescu Paul,Serii de timp,curs,Toate
+Miercuri,10:00-12:00,Georgescu Paul,Serii de timp,seminar,3
+Miercuri,12:00-14:00,Radulescu Alina,Management general,seminar,3
+Joi,10:00-12:00,Stan Vasile,Dreptul afacerilor,curs,Toate
+Joi,12:00-14:00,Stan Vasile,Dreptul afacerilor,seminar,1
+Joi,14:00-16:00,Stan Vasile,Dreptul afacerilor,seminar,3
+Vineri,08:00-10:00,Marin Elena,Macroeconomie cantitativă,curs,Toate
+Vineri,10:00-12:00,Marin Elena,Macroeconomie cantitativă,seminar,2
+Vineri,12:00-14:00,Marin Elena,Macroeconomie cantitativă,seminar,3
+

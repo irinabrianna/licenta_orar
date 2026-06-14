@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Management Orar</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 40px; background-color: #f9f9f9; }
+        
+        .container-principal { max-width: 850px; margin: 0 auto; }
+      
+        .header-panou { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #ddd; padding-bottom: 15px;}
+        
+        .cutie { background: white; padding: 25px; border: 1px solid #ccc; width: 100%; max-width: 450px; margin: 0 auto 40px auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); box-sizing: border-box;}
+        
+        table { border-collapse: collapse; width: 100%; background: white; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;}
+        th, td { border: 1px solid #eee; padding: 12px; text-align: left; }
+        th { background-color: #f1f1f1; }
+        select, input, button { margin-bottom: 12px; padding: 8px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;}
+        .mesaj-eroare { background-color: #ffe6e6; color: #cc0000; padding: 10px; border: 1px solid #cc0000; margin-bottom: 15px; border-radius: 4px; }
+        .buton-link { display: inline-block; padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;}
+        .eticheta-curs { background-color: #ff9800; color: white; padding: 3px 6px; border-radius: 4px; font-size: 11px; font-weight: bold;}
+        .eticheta-seminar { background-color: #4CAF50; color: white; padding: 3px 6px; border-radius: 4px; font-size: 11px; font-weight: bold;}
+        .buton-sterge { background-color: #f44336; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 12px; width: auto;}
+        .buton-sterge:hover { background-color: #d32f2f; }
+        .titlu-tabel { text-align: center; margin-bottom: 15px; color: #333;}
+    </style>
+</head>
+<body>
+
+    <div class="container-principal">
+    
+        <div class="header-panou">
+            <h2 style="margin: 0;">Panou secretariat</h2>
+            <a href="/logout" style="background-color: #f44336; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 14px; font-weight: bold;">Deconectare</a>
+        </div>
+        
+        <div class="cutie">
+            <h3 style="margin-top: 0;">Adăugare curs/seminar:</h3>
+            
+            {% if eroare %}
+                <div class="mesaj-eroare"><strong>Eroare:</strong> {{ eroare }}</div>
+            {% endif %}
+
+            <form action="/adauga" method="POST">
+                <label>Ziua:</label>
+                <select name="ziua">
+                    <option value="Luni">Luni</option>
+                    <option value="Marti">Marti</option>
+                    <option value="Miercuri">Miercuri</option>
+                    <option value="Joi">Joi</option>
+                    <option value="Vineri">Vineri</option>
+                </select>
+
+                <label>Interval orar:</label>
+                <select name="ora">
+                    <option value="08:00-10:00">08:00-10:00</option>
+                    <option value="10:00-12:00">10:00-12:00</option>
+                    <option value="12:00-14:00">12:00-14:00</option>
+                    <option value="14:00-16:00">14:00-16:00</option>
+                </select>
+
+                <label>Tip activitate:</label>
+                <select name="tip">
+                    <option value="curs">Curs</option>
+                    <option value="seminar">Seminar</option>
+                </select>
+
+                <label>Grupa:</label>
+                <select name="grupa">
+                    <option value="Toate">- Toate -</option>
+                    <option value="1">Grupa 1</option>
+                    <option value="2">Grupa 2</option>
+                    <option value="3">Grupa 3</option>
+                </select>
+
+                <label>Profesor:</label>
+                <input type="text" name="profesor" required>
+                
+                <label>Materie:</label>
+                <input type="text" name="materie" required>
+                
+                <button type="submit" style="background-color: #4CAF50; color: white; cursor: pointer; border: none; padding: 12px; font-weight: bold; margin-top: 10px;">Salveaza activitatea</button>
+            </form>
+        </div>
+
+        <h3 class="titlu-tabel">Toate activitățile înregistrate</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ziua</th>
+                    <th>Ora</th>
+                    <th>Tip</th>
+                    <th>Grupa</th>
+                    <th>Profesor</th>
+                    <th>Materie</th>
+                    <th>Actiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rand in date_orar %}
+                <tr>
+                    <td>{{ rand.zi }}</td>
+                    <td>{{ rand.ora }}</td>
+                    <td>
+                        {% if rand.tip == 'curs' %} <span class="eticheta-curs">CURS</span> {% else %} <span class="eticheta-seminar">SEMINAR</span> {% endif %}
+                    </td>
+                    <td>{{ rand.grupa }}</td>
+                    <td>{{ rand.profesor }}</td>
+                    <td>{{ rand.materie }}</td>
+                    <td>
+                        <form action="/sterge/{{ loop.index0 }}" method="POST" style="margin: 0;">
+                            <button type="submit" class="buton-sterge">Sterge</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="text-align: right;">
+            <a href="/orar" target="_blank" class="buton-link">Vezi pagina publica &rarr;</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

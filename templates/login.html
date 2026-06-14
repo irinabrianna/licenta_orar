@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Autentificare secretariat</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f8ff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        input[type="password"] { width: 100%; padding: 10px; margin: 10px 0 20px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #4CAF50; color: white; border: none; padding: 10px; width: 100%; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #45a049; }
+        .eroare { color: #d32f2f; background-color: #ffebee; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-size: 14px; }
+        .link-inapoi { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Acces orar 2026</h2>
+        <p style="color: #666; font-size: 14px;">Introdu parola pentru a modifica orarul.</p>
+        
+        {% if eroare %}
+            <div class="eroare">{{ eroare }}</div>
+        {% endif %}
+        
+        <form action="/login" method="POST">
+            <input type="password" name="parola" placeholder="Parola..." required>
+            <button type="submit">Autentificare</button>
+        </form>
+        
+        <a href="/orar" class="link-inapoi">&larr; Vezi orarul public</a>
+    </div>
+</body>
+</html>
